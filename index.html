@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Flag Alphabets - B 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #4fbdba;
+            text-shadow: 0 0 10px rgba(79, 189, 186, 0.7);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a8dadc;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(79, 189, 186, 0.2);
+            color: #4fbdba;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .green-flag-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .green-flag-item:hover {
+            background: rgba(79, 189, 186, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .green-flag-item.speaking {
+            animation: pulse 1s infinite;
+            background: rgba(79, 189, 186, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 189, 186, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 189, 186, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 189, 186, 0); }
+        }
+        
+        .image-container {
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .image-container:hover img {
+            filter: hue-rotate(180deg) saturate(150%);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px 5px rgba(79, 189, 186, 0.7);
+        }
+        
+        .voice-controls {
+            margin: 20px 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .voice-btn {
+            background: #4fbdba;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: #3a9b98;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 189, 186, 0.4);
+        }
+        
+        .voice-btn.active {
+            background: #e63946;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #a8dadc;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .image-container {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Green Flag Alphabets</h1>
+        <p class="subtitle">B - 2026 Edition</p>
+    </header>
+    
+    <div class="voice-controls">
+        <p>Piliin ang boses na gusto mong gamitin:</p>
+        <button id="maleVoice" class="voice-btn">Lalaking Boses</button>
+        <button id="femaleVoice" class="voice-btn active">Babae na Boses</button>
+    </div>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Green Flag</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><span class="green-flag-item" data-text="Bagong Taon, Bagong Ex">Bagong Taon, Bagong Ex</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag1/200/200.jpg" alt="Bagong Taon, Bagong Ex"></div></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><span class="green-flag-item" data-text="Basta single safe">Basta single safe</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag2/200/200.jpg" alt="Basta single safe"></div></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><span class="green-flag-item" data-text="Bati kami">Bati kami</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag3/200/200.jpg" alt="Bati kami"></div></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><span class="green-flag-item" data-text="Babaero">Babaero</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag4/200/200.jpg" alt="Babaero"></div></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><span class="green-flag-item" data-text="Bago vs. Ex">Bago vs. Ex</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag5/200/200.jpg" alt="Bago vs. Ex"></div></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><span class="green-flag-item" data-text="Babalikan ang maganda">Babalikan ang maganda</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag6/200/200.jpg" alt="Babalikan ang maganda"></div></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><span class="green-flag-item" data-text="Balance">Balance</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag7/200/200.jpg" alt="Balance"></div></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><span class="green-flag-item" data-text="Buntis anak ko kay third party">Buntis anak ko kay third party</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag8/200/200.jpg" alt="Buntis anak ko kay third party"></div></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><span class="green-flag-item" data-text="Buhay si third party">Buhay si third party</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag9/200/200.jpg" alt="Buhay si third party"></div></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><span class="green-flag-item" data-text="Bagong relasyon">Bagong relasyon</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag10/200/200.jpg" alt="Bagong relasyon"></div></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td><span class="green-flag-item" data-text="Babalik tawag ni ex wag sasagutan">Babalik tawag ni ex wag sasagutan</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag11/200/200.jpg" alt="Babalik tawag ni ex wag sasagutan"></div></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td><span class="green-flag-item" data-text="Blocked si ex">Blocked si ex</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag12/200/200.jpg" alt="Blocked si ex"></div></td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td><span class="green-flag-item" data-text="Buo">Buo</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag13/200/200.jpg" alt="Buo"></div></td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td><span class="green-flag-item" data-text="Believer">Believer</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag14/200/200.jpg" alt="Believer"></div></td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td><span class="green-flag-item" data-text="Baliw si ex hindi matino hindi ko sya mahal">Baliw si ex hindi matino hindi ko sya mahal</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag15/200/200.jpg" alt="Baliw si ex hindi matino hindi ko sya mahal"></div></td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td><span class="green-flag-item" data-text="Binihag nila ang mga puso ko">Binihag nila ang mga puso ko</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag16/200/200.jpg" alt="Binihag nila ang mga puso ko"></div></td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td><span class="green-flag-item" data-text="Bulaga karma is real kay ex kami na ni bago">Bulaga karma is real kay ex kami na ni bago</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag17/200/200.jpg" alt="Bulaga karma is real kay ex kami na ni bago"></div></td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td><span class="green-flag-item" data-text="Bulag sa katotohanan si ex love is blind">Bulag sa katotohanan si ex love is blind</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag18/200/200.jpg" alt="Bulag sa katotohanan si ex love is blind"></div></td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td><span class="green-flag-item" data-text="Bulag si ex ayaw tanggapin sya tanga kami na ni bago">Bulag si ex ayaw tanggapin sya tanga kami na ni bago</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag19/200/200.jpg" alt="Bulag si ex ayaw tanggapin sya tanga kami na ni bago"></div></td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td><span class="green-flag-item" data-text="Beyond all of them">Beyond all of them</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag20/200/200.jpg" alt="Beyond all of them"></div></td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td><span class="green-flag-item" data-text="Buhay">Buhay</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag21/200/200.jpg" alt="Buhay"></div></td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td><span class="green-flag-item" data-text="Balanse si Bes lahat matibay hindi marupok">Balanse si Bes lahat matibay hindi marupok</span></td>
+                    <td><div class="image-container"><img src="https://picsum.photos/seed/greenflag22/200/200.jpg" alt="Balanse si Bes lahat matibay hindi marupok"></div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <footer>
+        <p>© 2026 Green Flag Alphabets. Lahat ng karapatan ay nakalaan.</p>
+        <p>Mag-click sa mga salita upang marinig ang mga ito sa AI voice.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greenFlagItems = document.querySelectorAll('.green-flag-item');
+            const maleVoiceBtn = document.getElementById('maleVoice');
+            const femaleVoiceBtn = document.getElementById('femaleVoice');
+            
+            let selectedVoice = null;
+            let isMaleVoice = false;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find Tagalog voices if available, otherwise use English
+                selectedVoice = voices.find(voice => 
+                    voice.lang.includes('tl') || voice.lang.includes('fil')
+                ) || voices.find(voice => 
+                    voice.lang.includes('en')
+                );
+                
+                // If no specific voice is found, use the default
+                if (!selectedVoice && voices.length > 0) {
+                    selectedVoice = voices[0];
+                }
+            }
+            
+            // Load voices immediately if available
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            loadVoices();
+            
+            // Handle voice selection
+            maleVoiceBtn.addEventListener('click', function() {
+                isMaleVoice = true;
+                maleVoiceBtn.classList.add('active');
+                femaleVoiceBtn.classList.remove('active');
+                updateVoice();
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                isMaleVoice = false;
+                femaleVoiceBtn.classList.add('active');
+                maleVoiceBtn.classList.remove('active');
+                updateVoice();
+            });
+            
+            function updateVoice() {
+                const voices = speechSynthesis.getVoices();
+                
+                if (isMaleVoice) {
+                    selectedVoice = voices.find(voice => 
+                        (voice.lang.includes('tl') || voice.lang.includes('fil') || voice.lang.includes('en')) && 
+                        voice.name.toLowerCase().includes('male')
+                    ) || voices.find(voice => 
+                        voice.lang.includes('en') && voice.name.toLowerCase().includes('male')
+                    ) || voices[0];
+                } else {
+                    selectedVoice = voices.find(voice => 
+                        (voice.lang.includes('tl') || voice.lang.includes('fil') || voice.lang.includes('en')) && 
+                        voice.name.toLowerCase().includes('female')
+                    ) || voices.find(voice => 
+                        voice.lang.includes('en') && voice.name.toLowerCase().includes('female')
+                    ) || voices[0];
+                }
+            }
+            
+            // Handle click on green flag items
+            greenFlagItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                    
+                    // Add speaking animation
+                    this.classList.add('speaking');
+                    setTimeout(() => {
+                        this.classList.remove('speaking');
+                    }, 2000);
+                });
+            });
+            
+            function speakText(text) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Create a new speech synthesis utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set the voice
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                // Set language to Tagalog if available
+                utterance.lang = 'tl-PH';
+                
+                // Set pitch and rate
+                utterance.pitch = 1.0;
+                utterance.rate = 0.9;
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            }
+        });
+    </script>
+</body>
+</html>
